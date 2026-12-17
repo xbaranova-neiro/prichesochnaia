@@ -137,17 +137,18 @@ function brief(){showCut()
 }
 function openPage(n,scroll=false){if(person&&n!==page&&(n===0||page===0))view=n===0&&ownStack?4:0;page=n;document.body.classList.toggle('step1',n===1);document.body.classList.toggle('step2',n===2);if(n===0){$('photo').classList.remove('fitMode');showCut()}document.querySelectorAll('section').forEach((s,i)=>s.hidden=i!==n);document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',n===i));if(n===1)styles();if(n===2)brief();if(scroll&&innerWidth<=820)(n!==2?$('photo'):document.querySelector('nav')).scrollIntoView({block:'start',behavior:'smooth'})}
 function save(){
- const c=canvas(1080,1440),g=c.getContext('2d'),milk='#1a1114',rose='#ad0027'
+ const c=canvas(1080,1440),g=c.getContext('2d'),milk='#0c1918',rose='#00767a'
  const txt=(s,x,y,font,fill=milk,width=950)=>{g.fillStyle=fill;g.font=font;g.fillText(s,x,y,width)}
- let bg=g.createLinearGradient(0,0,980,1440);bg.addColorStop(0,'#ffe4e4');bg.addColorStop(.45,'#fff0ec');bg.addColorStop(1,'#ffe3e2');g.fillStyle=bg;g.fillRect(0,0,1080,1440)
- txt('ПРИЧЁСОЧНАЯ',60,113,'900 54px Wide',rose,620)
- txt('КСЕНИЯ БАРАНОВА',728,103,'500 26px Onest',rose)
- g.fillStyle='#bb144379';g.fillRect(60,151,960,1)
+ g.fillStyle='#fff';g.fillRect(0,0,1080,1440)
+ g.drawImage($('wordmark'),60,47,497,67)
+ txt('КСЕНИЯ БАРАНОВА',628,99,'550 26px Onest',rose,300)
+ g.save();g.beginPath();g.rect(0,0,1080,150);g.clip();g.translate(1080,0);g.scale(-1,-1);g.drawImage($('botany'),-55,-260,202,275);g.restore()
+ g.fillStyle='#96bcb8';g.fillRect(60,151,960,1)
  ;[person&&!hasOwn?recolor:result,pics[pick]].forEach((im,i)=>{let k=Math.min(472/im.width,600/im.height);g.fillStyle='#e3ccbd';g.fillRect(60+i*488,194,472,600);g.drawImage(im,60+i*488+(472-im.width*k)/2,194+(600-im.height*k)/2,im.width*k,im.height*k)})
  txt($('myLabel').textContent,60,842,'26px Onest',rose,455);txt('Пример формы на модели',548,842,'26px Onest',rose,455)
- txt($('style').textContent,60,966,'850 64px Tight',milk)
+ txt($('style').textContent,60,966,'540 64px OS',milk)
  g.font='36px Onest';let line='',y=1056;for(const w of $('words').textContent.split(' ')){if(g.measureText(line+w).width>947){txt(line,60,y,'36px Onest');line='';y+=50}line+=w+' '}txt(line,60,y,'36px Onest')
- g.fillStyle='#bb144379';g.fillRect(60,1320,960,1)
+ g.fillStyle='#96bcb8';g.fillRect(60,1320,960,1)
  txt('Цвет на экране ориентировочный. Итог зависит от исходной базы.',60,1378,'26px Onest',rose)
  let link=document.createElement('a');link.download='Мой образ.jpg';link.href=c.toDataURL('image/jpeg',.96);link.click()
 }
@@ -400,14 +401,14 @@ function showFrame(g,im,x,y,w,h){
 function drawSheet(c,saving=false){
  const set=frames(),own=page===0&&person&&ownStack,wide=own?600:520,high=own?Math.round(clamp(600*set[0].height/set[0].width,510,800)):650,gap=6
  c.width=wide*2+gap;c.height=high*2+gap
- const g=c.getContext('2d');g.fillStyle='#fffbf6';g.fillRect(0,0,c.width,c.height);g.imageSmoothingQuality='high'
+ const g=c.getContext('2d');g.fillStyle='#ffffff';g.fillRect(0,0,c.width,c.height);g.imageSmoothingQuality='high'
  set.forEach((im,i)=>{
   let x=(i%2)*(wide+gap),y=(i>>1)*(high+gap)
   showFrame(g,im,x,y,wide,high)
   if(!own&&person&&hasOwn&&page>0){
    const text=i===0||i===1&&faceQuarter?'Эскиз':'Модель'
    g.font='600 28px Onest';const tw=g.measureText(text).width+36
-   g.fillStyle='#240817b0';g.beginPath();g.roundRect(x+16,y+high-66,tw,48,24);g.fill();g.fillStyle='#fff';g.fillText(text,x+34,y+high-32)
+   g.fillStyle='#071a1ac0';g.beginPath();g.roundRect(x+16,y+high-66,tw,48,24);g.fill();g.fillStyle='#fff';g.fillText(text,x+34,y+high-32)
   }
  })
 }
